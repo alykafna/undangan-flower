@@ -1,0 +1,1433 @@
+/* ====== STYLE SECTION QUOTES ====== */
+.quotes-section {
+  position: relative;
+  min-height: 100vh;
+  padding: 5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-color: #f3e8ff;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* Konten Quotes */
+.quotes-content {
+  background: rgba(255, 255, 255, 0.5);
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  z-index: 20;
+  position: relative;
+  max-width: 600px;
+}
+.quotes-content h2 {
+  font-family: "Times New Roman", serif;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+.quotes-content p {
+  font-style: italic;
+  margin-bottom: 0.75rem;
+}
+
+/* ====== Bingkai Atas & Bawah ====== */
+.quotes-section::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 180px; /* tinggi bingkai atas */
+  background: url('/bingkai_atas.png') repeat-x center;
+  background-size: contain;
+  z-index: 5;
+
+  /* Animasi fade-in */
+  opacity: 0;
+  animation: fadeInTop 1.5s ease forwards;
+}
+
+@keyframes fadeInTop {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px); /* posisi awal sedikit naik */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0); /* posisi akhir */
+  }
+}
+
+ .quotes-section::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0; /* pastikan di bawah */
+  height: 180px; /* tinggi bingkai bawah */
+  background: url('/bingkai_bawah.png') repeat-x center;
+  background-size: contain;
+  z-index: 5;
+
+  /* Animasi fade-in dari bawah */
+  opacity: 0;
+  animation: fadeInBottom 1.5s ease forwards;
+}
+
+@keyframes fadeInBottom {
+  0% {
+    opacity: 0;
+    transform: translateY(50px); /* posisi awal sedikit di bawah */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0); /* posisi akhir */
+  }
+}
+
+    /* Atas */
+    .quotes-section::before {
+      top: 0;
+    }
+
+    /* bawah */
+    .quotes-section::after {
+      bottom: 0;
+    }
+
+    /* Kiri */
+    .quotes-section::before,
+    .quotes-section::after
+    .quotes-section .border-left,
+    .quotes-section .border-right {
+      pointer-events: none; /* biar nggak ganggu klik tombol */
+    }
+
+    .quotes-section .border-left,
+.quotes-section .border-right {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 70px; /* lebar bingkai kiri & kanan */
+  background: url('/kupu-kupu.png') repeat-y center;
+  background-size: contain;
+  z-index: 5;
+}
+
+/* Kiri */
+.quotes-section .border-left {
+  left: 0;
+  animation: moveUp 5s linear infinite;
+}
+
+/* Kanan */
+.quotes-section .border-right {
+  right: 0;
+  animation: moveDown 5s linear infinite;
+}
+
+/* Animasi naik ke atas */
+@keyframes moveUp {
+  0% {
+    background-position-y: 0;
+  }
+  100% {
+    background-position-y: -100%;
+  }
+}
+
+/* Animasi turun ke bawah */
+@keyframes moveDown {
+  0% {
+    background-position-y: 0;
+  }
+  100% {
+    background-position-y: 100%;
+  }
+}
+
+/* ====== STYLE SECTION MEMPELAI ====== */
+.mempelai-section {
+  position: relative;
+  min-height: 100vh;
+  padding: 5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-color: #faf5ff; /* ungu muda */
+  overflow: hidden;
+}
+
+/* Judul */
+.section-title {
+  font-size: 3rem;
+  margin-bottom: 2.5rem;
+  position: relative;
+  z-index: 20;
+  margin-top: 80px;
+}
+
+/* Wrapper */
+.mempelai-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+  position: relative;
+  z-index: 20;
+}
+
+/* Card Mempelai */
+.mempelai-card {
+  text-align: center;
+}
+
+.mempelai-photo {
+  margin: 0 auto 1rem auto;
+  border-radius: 50%;
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border: 4px solid #fbcfe8; /* pink-200 */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.mempelai-nama {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.mempelai-orangtua {
+  font-size: 1rem;
+  font-family: serif;
+  margin-bottom: 1rem;
+}
+
+/* Tombol Instagram */
+.btn-instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(to right, #facc15, #ec4899, #8b5cf6);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transition: opacity 0.3s;
+  text-decoration: none;
+}
+.btn-instagram:hover {
+  opacity: 0.9;
+}
+
+/* ====== Bingkai Atas & Bawah ====== */
+.mempelai-section::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 180px; /* tinggi bingkai atas */
+  background: url('/bingkai_atas.png') repeat-x center;
+  background-size: contain;
+  z-index: 5;
+
+  /* Animasi fade-in */
+  opacity: 0;
+  animation: fadeInTop 1.5s ease forwards;
+}
+
+@keyframes fadeInTop {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px); /* posisi awal sedikit naik */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0); /* posisi akhir */
+  }
+}
+
+    .mempelai-section::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0; /* pastikan di bawah */
+  height: 180px; /* tinggi bingkai bawah */
+  background: url('/bingkai_bawah.png') repeat-x center;
+  background-size: contain;
+  z-index: 5;
+
+  /* Animasi fade-in dari bawah */
+  opacity: 0;
+  animation: fadeInBottom 1.5s ease forwards;
+}
+
+@keyframes fadeInBottom {
+  0% {
+    opacity: 0;
+    transform: translateY(50px); /* posisi awal sedikit di bawah */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0); /* posisi akhir */
+  }
+}
+
+    /* Atas */
+    .mempelai-section::before {
+      top: 0;
+    }
+
+    /* bawah */
+    .mempelai-section::after {
+      bottom: 0;
+    }
+
+    /* Kiri */
+    .mempelai-section::before,
+    .mempelai-section::after
+    .mempelai-section .border-left,
+    .mempelai-section .border-right {
+      pointer-events: none; /* biar nggak ganggu klik tombol */
+    }
+
+    .mempelai-section .border-left,
+.mempelai-section .border-right {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 70px; /* lebar bingkai kiri & kanan */
+  background: url('/kupu-kupu.png') repeat-y center;
+  background-size: contain;
+  z-index: 5;
+}
+
+/* Kiri */
+.mempelai-section .border-left {
+  left: 0;
+  animation: moveUp 5s linear infinite;
+}
+
+/* Kanan */
+.mempelai-section .border-right {
+  right: 0;
+  animation: moveDown 5s linear infinite;
+}
+
+/* Animasi naik ke atas */
+@keyframes moveUp {
+  0% {
+    background-position-y: 0;
+  }
+  100% {
+    background-position-y: -100%;
+  }
+}
+
+/* Animasi turun ke bawah */
+@keyframes moveDown {
+  0% {
+    background-position-y: 0;
+  }
+  100% {
+    background-position-y: 100%;
+  }
+}
+
+/* Efek animasi muncul */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+.fade-in-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ====== STYLE SECTION AKAD & RESEPSI ====== */
+.akad-section {
+  position: relative;
+  min-height: 100vh;
+  padding: 5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-color: #f3e8ff;
+  overflow: hidden;
+}
+
+/* ====== Judul ====== */
+.akad-title {
+  font-size: 1.5rem;
+  margin-bottom: 0;
+  z-index: 30;
+  position: relative;
+  margin-top: 80px;
+}
+.akad-date {
+  margin-bottom: 3rem;
+  z-index: 30;
+  position: relative;
+}
+
+/* ====== Card ====== */
+.akad-card,
+.resepsi-card {
+  z-index: 30;
+  position: relative;
+  margin-bottom: 4rem;
+
+  /* latar belakang bening */
+  background-color: rgba(255, 255, 255, 0.7);
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  backdrop-filter: blur(6px); /* efek kaca */
+  -webkit-backdrop-filter: blur(6px); /* safari */
+
+  /* ukuran sama */
+  width: 320px;         /* lebar sama */
+  min-height: 220px;    /* tinggi minimal sama */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* isi di tengah */
+  align-items: center;
+  text-align: center;
+}
+
+.akad-subtitle {
+  font-size: 2.5rem;
+  margin-bottom: 1.25rem;
+}
+.akad-text {
+  color: #374151;
+}
+.akad-time {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+/* ====== Resepsi ====== */
+.resepsi-date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.resepsi-day,
+.resepsi-month {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+}
+.resepsi-num {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #6d28d9;
+}
+.resepsi-place {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.resepsi-address {
+  font-size: 0.875rem;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+/* ====== Bingkai ====== */
+.frame-top,
+.frame-bottom,
+.frame-left,
+.frame-right,
+.frame-inner {
+  position: absolute;
+  z-index: 10;
+}
+
+.frame-top {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 180px; /* tinggi bingkai atas */
+  background: url('/bingkai_atas.png') repeat-x center;
+  background-size: contain;
+  z-index: 5;
+
+  /* Animasi fade-in */
+  opacity: 0;
+  animation: fadeInTop 1.5s ease forwards;
+}
+
+@keyframes fadeInTop {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px); /* posisi awal sedikit naik */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0); /* posisi akhir */
+  }
+}
+
+    .frame-bottom {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0; /* pastikan di bawah */
+  height: 180px; /* tinggi bingkai bawah */
+  background: url('/bingkai_bawah.png') repeat-x center;
+  background-size: contain;
+  z-index: 5;
+
+  /* Animasi fade-in dari bawah */
+  opacity: 0;
+  animation: fadeInBottom 1.5s ease forwards;
+}
+
+@keyframes fadeInBottom {
+  0% {
+    opacity: 0;
+    transform: translateY(50px); /* posisi awal sedikit di bawah */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0); /* posisi akhir */
+  }
+}
+
+    /* Atas */
+    .frame-top {
+      top: 0;
+    }
+
+    /* bawah */
+    .frame-bottom {
+      bottom: 0;
+    }
+
+    .frame-left,
+.frame-right {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 70px; /* lebar bingkai kiri & kanan */
+  background: url('/kupu-kupu.png') repeat-y center;
+  background-size: contain;
+  z-index: 5;
+}
+
+/* Kiri */
+.frame-left {
+  left: 0;
+  animation: moveUp 5s linear infinite;
+}
+
+/* Kanan */
+.frame-right {
+  right: 0;
+  animation: moveDown 5s linear infinite;
+}
+
+/* Animasi naik ke atas */
+@keyframes moveUp {
+  0% {
+    background-position-y: 0;
+  }
+  100% {
+    background-position-y: -100%;
+  }
+}
+
+/* Animasi turun ke bawah */
+@keyframes moveDown {
+  0% {
+    background-position-y: 0;
+  }
+  100% {
+    background-position-y: 100%;
+  }
+}
+
+/* Dekoratif */
+.frame-inner {
+  inset: 1rem;
+  border: 4px solid #c4b5fd;
+  border-radius: 0.75rem;
+  pointer-events: none;
+
+  /* animasi muncul */
+  opacity: 0;
+  transform: scale(0.9);
+  animation: frameIn 1s ease-out forwards;
+}
+
+@keyframes frameIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ====== Section Maps ====== */
+.maps-section {
+  position: relative;
+  min-height: 100vh;
+  padding: 5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-color: #f3e8ff;
+  color: #000;
+  overflow: hidden;
+}
+
+/* Bingkai Atas & Bawah */
+ .bingkai-atas {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 180px; /* tinggi bingkai atas */
+  background: url('/bingkai_atas.png') repeat-x center;
+  background-size: contain;
+  z-index: 5;
+
+  /* Animasi fade-in */
+  opacity: 0;
+  animation: fadeInTop 1.5s ease forwards;
+}
+
+@keyframes fadeInTop {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px); /* posisi awal sedikit naik */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0); /* posisi akhir */
+  }
+}
+
+ .bingkai-bawah {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0; /* pastikan di bawah */
+  height: 180px; /* tinggi bingkai bawah */
+  background: url('/bingkai_bawah.png') repeat-x center;
+  background-size: contain;
+  z-index: 5;
+
+  /* Animasi fade-in dari bawah */
+  opacity: 0;
+  animation: fadeInBottom 1.5s ease forwards;
+}
+
+@keyframes fadeInBottom {
+  0% {
+    opacity: 0;
+    transform: translateY(50px); /* posisi awal sedikit di bawah */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0); /* posisi akhir */
+  }
+}
+
+    /* Atas */
+    .bingkai-atas {
+      top: 0;
+    }
+
+    /* bawah */
+    .bingkai-bawah {
+      bottom: 0;
+    }
+
+/* Bingkai Dekoratif Konten */
+.frame-inner {
+  inset: 1rem;
+  border: 4px solid #c4b5fd;
+  border-radius: 0.75rem;
+  pointer-events: none;
+
+  /* animasi muncul */
+  opacity: 0;
+  transform: scale(0.9);
+  animation: frameIn 1s ease-out forwards;
+}
+
+@keyframes frameIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Nama & Tanggal */
+.maps-nama {
+  font-size: 1.5rem;
+  margin-bottom: 0;
+  margin-top: 5rem;
+  z-index: 30;
+  position: relative;
+}
+.maps-tanggal {
+  margin-bottom: 3rem;
+  z-index: 30;
+  position: relative;
+}
+
+/* Lokasi */
+.maps-title {
+  font-size: 1.875rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+  z-index: 30;
+  position: relative;
+}
+.maps-text {
+  margin-bottom: 0.5rem;
+  z-index: 30;
+  position: relative;
+}
+
+/* Google Maps Embed */
+.maps-embed {
+  width: 100%;
+  max-width: 640px;
+  height: 12rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+  z-index: 30;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.maps-embed iframe {
+  width: 80%;
+  height: 100%;
+  border: 0;
+}
+
+/* Tombol */
+.maps-btn {
+  background: #fff;
+  color: #6b3fa0;
+  font-weight: 500;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  margin-bottom: 1.5rem;
+  transition: 0.3s;
+  text-decoration: none;
+  z-index: 30;
+  position: relative;
+}
+.maps-btn:hover {
+  background: #f3e8ff;
+}
+
+/* Catatan */
+.maps-note {
+  max-width: 600px;
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.5;
+  margin-bottom: 3rem;
+  z-index: 30;
+  position: relative;
+}
+
+/* ====== Section RSVP ====== */
+.rsvp-section {
+  position: relative;
+  min-height: 100vh;
+  padding: 5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: url('/gambar_1.jpeg') no-repeat center/cover; /* contoh background */
+  color: #000;
+  overflow: hidden;
+}
+
+.rsvp-wrapper {
+  position: relative;          /* penting supaya z-index berfungsi */
+  background-color: rgba(255, 255, 255, 0.7); /* latar belakang bening */
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-radius: 0.75rem;
+  padding: 2rem 1.25rem 2rem; /* atas-kanan-bawah → bawah dipanjangkan */
+  max-width: 350px;    
+  width: 90%;        
+  z-index: 20;                 /* supaya di atas bingkai kupu */
+}
+
+.rsvp-wrapper a {
+  margin-bottom: 1.5rem; /* tambah jarak bawah tombol */
+}
+
+/* Bingkai kiri & kanan */
+.bingkai-kiri,
+.bingkai-kanan {
+ content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 70px; /* lebar bingkai kiri & kanan */
+  background: url('/kupu-kupu.png') repeat-y center;
+  background-size: contain;
+  z-index: 5;
+}
+.bingkai-kiri {
+  left: 0;
+  animation: moveUp 5s linear infinite;
+}
+.bingkai-kanan {
+  right: 0;
+  animation: moveDown 5s linear infinite;
+}
+
+/* Animasi bingkai */
+@keyframes moveUp {
+  0% { background-position-y: 0; }
+  100% { background-position-y: -100%; }
+}
+@keyframes moveDown {
+  0% { background-position-y: 0; }
+  100% { background-position-y: 100%; }
+}
+
+/* Bingkai dekoratif */
+.frame-inner {
+  position: absolute;
+  inset: 1rem;
+  border: 4px solid #c4b5fd;
+  border-radius: 0.75rem;
+  pointer-events: none;
+  z-index: 20;
+
+  opacity: 0;
+  transform: scale(0.9);
+  animation: frameIn 1s ease-out forwards;
+}
+@keyframes frameIn {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Nama & Tanggal */
+.rsvp-nama {
+  font-style: italic;
+  font-size: 1.5rem;
+  margin-bottom: 0;
+  margin-top: 5rem;
+  z-index: 30;
+  position: relative;
+}
+.rsvp-tanggal {
+  margin-bottom: 3rem;
+  z-index: 30;
+  position: relative;
+}
+
+/* Judul */
+.rsvp-title {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  z-index: 30;
+  position: relative;
+}
+
+/* Styling tombol & form */
+.rsvp-btn {
+  background-color: #8b5cf6;
+  color: white;
+  padding: 0.6rem 1.5rem;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: 0.3s;
+}
+.rsvp-btn:hover {
+  background-color: #6d28d9;
+}
+
+.form-box {
+  background: rgba(255,255,255,0.8);
+  padding: 1.2rem;
+  border-radius: 0.75rem;
+  max-width: 400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.form-box input,
+.form-box select,
+.form-box textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 0.4rem;
+}
+#rsvp-list .ucapan {
+  background: rgba(255,255,255,0.8);
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border-radius: 0.6rem;
+  text-align: left;
+}
+.hidden { display: none; }
+
+/* Countdown */
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  max-width: 400px;
+  margin-bottom: 2rem;
+  z-index: 30;
+  position: relative;
+}
+.time-box {
+  background: #1f2937;
+  color: #fff;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+.time-num {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+.time-label {
+  font-size: 0.75rem;
+}
+
+/* Catatan */
+.rsvp-note {
+  max-width: 400px;
+  font-size: 0.875rem;
+  margin-bottom: 1.5rem;
+  z-index: 30;
+  position: relative;
+}
+
+/* Tombol */
+.rsvp-btn {
+  background: #fff;
+  color: #6b3fa0;
+  font-weight: 500;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  margin-bottom: 1.5rem;
+  transition: 0.3s;
+  text-decoration: none;
+  z-index: 30;
+  position: relative;
+}
+.rsvp-btn:hover {
+  background: #f3e8ff;
+}
+
+/* ====== STYLE GALERI (Bingkai via CSS) ====== */
+.galeri-section {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Grid foto */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 kolom */
+  gap: 15px;
+  justify-content: center; /* center horizontal */
+  align-items: center;     /* center vertical (kalau ada tinggi khusus) */
+}
+
+/* Foto kecil (2 atas dan 2 bawah) */
+.gallery-img {
+  width: 95%;       /* penuh di dalam kolom */
+  height: 220px;     
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Foto panjang di tengah */
+.gallery-img-wide {
+  width: 95%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  grid-column: span 2; /* biar memanjang ke 2 kolom */
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Animasi hover */
+.gallery-grid img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Responsif mobile */
+@media (max-width: 640px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr); /* tetap 2 kolom */
+  }
+  .gallery-img {
+    height: 200px; /* lebih kecil biar pas */
+  }
+  .gallery-img-wide {
+    grid-column: span 2; /* tetap melebar 2 kolom */
+    height: 195px;       /* lebih rendah biar seimbang */
+  }
+}
+
+/* Lightbox (Modal) */
+.lightbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  z-index: 9999;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.9);
+  overflow: hidden;
+}
+
+/* Gambar dalam lightbox */
+.lightbox-img {
+  max-width: 90%;
+  max-height: 80%;
+  animation: fadeIn 0.5s ease;
+}
+
+/* Tombol tutup */
+.close {
+  position: absolute;
+  top: 20px; right: 35px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Tombol navigasi */
+.prev, .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  font-size: 50px;
+  color: white;
+  padding: 16px;
+  margin-top: -50px;
+  user-select: none;
+  transition: 0.3s;
+}
+.prev { left: 10px; }
+.next { right: 10px; }
+
+.prev:hover, .next:hover {
+  color: #f3e8ff;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: scale(0.9);}
+  to {opacity: 1; transform: scale(1);}
+}
+
+/* Bingkai Atas */
+.galeri-section::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 180px; /* tinggi bingkai atas */
+  background: url('/bingkai_atas.png') repeat-x center;
+  background-size: contain;
+  z-index: 5;
+
+  /* Animasi fade-in */
+  opacity: 0;
+  animation: fadeInTop 1.5s ease forwards;
+}
+
+@keyframes fadeInTop {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px); /* posisi awal sedikit naik */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0); /* posisi akhir */
+  }
+}
+
+ .galeri-section::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0; /* pastikan di bawah */
+  height: 180px; /* tinggi bingkai bawah */
+  background: url('/bingkai_bawah.png') repeat-x center;
+  background-size: contain;
+  z-index: 5;
+
+  /* Animasi fade-in dari bawah */
+  opacity: 0;
+  animation: fadeInBottom 1.5s ease forwards;
+}
+
+@keyframes fadeInBottom {
+  0% {
+    opacity: 0;
+    transform: translateY(50px); /* posisi awal sedikit di bawah */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0); /* posisi akhir */
+  }
+}
+
+    /* Atas */
+    .galeri-section::before {
+      top: 0;
+    }
+
+    /* bawah */
+    .galeri-section::after {
+      bottom: 0;
+    }
+    
+    /* ====== SECTION TANDA KASIH ====== */
+/* Box Rekening */
+.tanda-kasih-section .rekening-box {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px); /* untuk Safari */
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+/* Tombol Salin */
+.tanda-kasih-section .btn-salin {
+  background: #374151;       /* abu-abu gelap */
+  color: #ffffff;
+  font-size: 1rem;
+  padding: 0.4rem 1rem;
+  border-radius: 0.375rem;
+  transition: background 0.3s ease;
+  cursor: pointer;
+}
+
+.tanda-kasih-section .btn-salin:hover {
+  background: #111827;       /* lebih gelap saat hover */
+}
+
+/* Supaya tabel lebih enak di mobile */
+.rekening-box table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.rekening-box td, 
+.rekening-box th {
+  padding: 12px;
+  text-align: center;
+}
+@media (max-width: 768px) {
+  .rekening-box table tr {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+  }
+  .rekening-box thead {
+    display: none;
+  }
+}
+
+/* ====== SECTION BINGKAI TANDA TERIMA KASIH ====== */
+.tanda-kasih-section::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 180px; /* tinggi bingkai atas */
+  background: url('/bingkai_atas.png') repeat-x center;
+  background-size: contain;
+  z-index: 5;
+
+  /* Animasi fade-in */
+  opacity: 0;
+  animation: fadeInTop 1.5s ease forwards;
+}
+
+@keyframes fadeInTop {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px); /* posisi awal sedikit naik */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0); /* posisi akhir */
+  }
+}
+
+    .tanda-kasih-section::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0; /* pastikan di bawah */
+  height: 180px; /* tinggi bingkai bawah */
+  background: url('/bingkai_bawah.png') repeat-x center;
+  background-size: contain;
+  z-index: 5;
+
+  /* Animasi fade-in dari bawah */
+  opacity: 0;
+  animation: fadeInBottom 1.5s ease forwards;
+}
+
+@keyframes fadeInBottom {
+  0% {
+    opacity: 0;
+    transform: translateY(50px); /* posisi awal sedikit di bawah */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0); /* posisi akhir */
+  }
+}
+
+    /* Atas */
+    .tanda-kasih-section::before {
+      top: 0;
+    }
+
+    /* bawah */
+    .tanda-kasih-section::after {
+      bottom: 0;
+    }
+
+    /* Kiri */
+    .tanda-kasih-section::before,
+    .tanda-kasih-section::after
+    .tanda-kasih-section .border-left,
+    .tanda-kasih-section .border-right {
+      pointer-events: none; /* biar nggak ganggu klik tombol */
+    }
+
+    .tanda-kasih-section .border-left,
+.tanda-kasih-section .border-right {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 70px; /* lebar bingkai kiri & kanan */
+  background: url('/kupu-kupu.png') repeat-y center;
+  background-size: contain;
+  z-index: 5;
+}
+
+/* Kiri */
+.tanda-kasih-section .border-left {
+  left: 0;
+  animation: moveUp 5s linear infinite;
+}
+
+/* Kanan */
+.tanda-kasih-section .border-right {
+  right: 0;
+  animation: moveDown 5s linear infinite;
+}
+
+/* Animasi naik ke atas */
+@keyframes moveUp {
+  0% {
+    background-position-y: 0;
+  }
+  100% {
+    background-position-y: -100%;
+  }
+}
+
+/* Animasi turun ke bawah */
+@keyframes moveDown {
+  0% {
+    background-position-y: 0;
+  }
+  100% {
+    background-position-y: 100%;
+  }
+}
+
+/* Efek animasi muncul */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+.fade-in-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ====== PENUTUP SECTION ====== */
+.penutup-section {
+  position: relative;
+  min-height: 100vh;
+  padding: 5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: black;
+  background-image: url('/penutup.jpeg');
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.penutup-section .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.penutup-content {
+  position: relative;
+  z-index: 10;
+}
+
+.penutup-text {
+  max-width: 600px;
+  font-size: 1rem;
+  line-height: 1.75;
+  margin-bottom: 1rem;
+  font-family: serif;
+}
+
+.turut-mengundang {
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.nama-mempelai {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.tanggal {
+  margin-bottom: 3rem;
+}
+
+/* ====== Bingkai Atas & Bawah ====== */
+.bingkai-atas {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 180px; /* tinggi bingkai atas */
+  background: url('/bingkai_atas.png') repeat-x center;
+  background-size: contain;
+  z-index: 5;
+
+  /* Animasi fade-in */
+  opacity: 0;
+  animation: fadeInTop 1.5s ease forwards;
+}
+
+@keyframes fadeInTop {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px); /* posisi awal sedikit naik */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0); /* posisi akhir */
+  }
+}
+
+    .bingkai-bawah {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0; /* pastikan di bawah */
+  height: 180px; /* tinggi bingkai bawah */
+  background: url('/bingkai_bawah.png') repeat-x center;
+  background-size: contain;
+  z-index: 5;
+
+  /* Animasi fade-in dari bawah */
+  opacity: 0;
+  animation: fadeInBottom 1.5s ease forwards;
+}
+
+@keyframes fadeInBottom {
+  0% {
+    opacity: 0;
+    transform: translateY(50px); /* posisi awal sedikit di bawah */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0); /* posisi akhir */
+  }
+}
+
+    /* Atas */
+    .bingkai-atas {
+      top: 0;
+    }
+
+    /* bawah */
+    .bingkai-bawah {
+      bottom: 0;
+    }

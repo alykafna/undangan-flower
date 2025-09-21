@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undangan Digital Pernikahan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tilt+Neon&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&display=swap" rel="stylesheet">
+
+  <style>   
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: "Tilt Neon", sans-serif;
+    }
+    .font-latin {
+      font-family: "Gochi Hand", cursive;
+    }
+    .font-italic {
+      font-family: "Great Vibes", cursive;
+      font-style: italic;
+    }
+    .btn-ungu {
+      background-color: #da8eda; /* Ungu susu */
+      transition: background-color 0.3s ease;
+    }
+    .btn-ungu:hover {
+      background-color: #7B3F7B; /* Ungu tua */
+    }
+    /* ===== Bingkai Bunga + Kupu-kupu di 4 sisi ===== */
+    .cover-section::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 180px; /* tinggi bingkai atas */
+  background: url('/bingkai_atas.png') repeat-x center;
+  background-size: contain;
+  z-index: 5;
+
+  /* Animasi fade-in */
+  opacity: 0;
+  animation: fadeInTop 1.5s ease forwards;
+}
+
+@keyframes fadeInTop {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px); /* posisi awal sedikit naik */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0); /* posisi akhir */
+  }
+}
+
+    .cover-section::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0; /* pastikan di bawah */
+  height: 180px; /* tinggi bingkai bawah */
+  background: url('/bingkai_bawah.png') repeat-x center;
+  background-size: contain;
+  z-index: 5;
+
+  /* Animasi fade-in dari bawah */
+  opacity: 0;
+  animation: fadeInBottom 1.5s ease forwards;
+}
+
+@keyframes fadeInBottom {
+  0% {
+    opacity: 0;
+    transform: translateY(50px); /* posisi awal sedikit di bawah */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0); /* posisi akhir */
+  }
+}
+
+    /* Atas */
+    .cover-section::before {
+      top: 0;
+    }
+
+    /* bawah */
+    .cover-section::after {
+      bottom: 0;
+    }
+
+    /* Kiri */
+    .cover-section::before,
+    .cover-section::after
+    .cover-section .border-left,
+    .cover-section .border-right {
+      pointer-events: none; /* biar nggak ganggu klik tombol */
+    }
+
+    .cover-section .border-left,
+.cover-section .border-right {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 70px; /* lebar bingkai kiri & kanan */
+  background: url('/kupu-kupu.png') repeat-y center;
+  background-size: contain;
+  z-index: 5;
+}
+
+/* Kiri */
+.cover-section .border-left {
+  left: 0;
+  animation: moveUp 5s linear infinite;
+}
+
+/* Kanan */
+.cover-section .border-right {
+  right: 0;
+  animation: moveDown 5s linear infinite;
+}
+
+/* Animasi naik ke atas */
+@keyframes moveUp {
+  0% {
+    background-position-y: 0;
+  }
+  100% {
+    background-position-y: -100%;
+  }
+}
+
+/* Animasi turun ke bawah */
+@keyframes moveDown {
+  0% {
+    background-position-y: 0;
+  }
+  100% {
+    background-position-y: 100%;
+  }
+}
+
+  </style>
+</head>
+<body class="bg-white text-gray-800">
+
+  <!-- COVER -->
+<section
+  class="cover-section overflow-hidden relative text-center mx-auto min-h-screen w-full max-w-lg flex items-center justify-center flex-col bg-cover bg-center"
+  style="background-color: #f0baeb; background-image: url('/gambar_1.jpeg');"
+>
+  <div class="fade-in-up h-full w-full flex items-center justify-center flex-col relative z-10 px-6">
+    <div class="mx-auto mb-6 size-40 rounded-full aspect-square overflow-hidden border-[6px]" style="border-color: rgb(236, 195, 240);">
+      <img class="size-full object-cover" src="/cover.jpeg" alt="">
+    </div>
+    <div class="mb-4 text-4xl font-italic fade-in-up">Julian & Putri</div>
+    <div class="mb-12 fade-in-up">10.10.25</div>
+    <div>
+      <p class="mb-2">Kepada Yth <br>Bapak/Ibu/Saudara/i</p>
+      <p class="mb-6 font-bold">Nama Tamu</p>
+      <a id="btnBuka" href="#" class="btn-ungu text-white py-3 px-6 rounded-xl">
+        Open Invitation
+      </a>
+    </div>
+    <!-- Tambahkan div untuk kiri & kanan -->
+<div class="border-left"></div>
+<div class="border-right"></div>
+  </div>
+</section>
+
+  <!-- ISI UNDANGAN -->
+  <div id="isiUndangan" class="hidden mx-auto w-full max-w-lg">
+
+   <!-- QUOTES -->
+<section class="quotes-section">
+  <!-- Konten Quotes -->
+  <div class="quotes-content fade-in-up">
+    <h2 class="quote-item">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</h2>
+    <p class="quote-item fade-in-up">
+      “Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan untukmu pasangan-pasangan dari jenismu sendiri,
+      agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”
+    </p>
+    <p class="quote-item fade-in-up">(QS. Ar-Rum: 21)</p>
+  </div>
+
+  <!-- Bingkai kiri & kanan (pakai div supaya fleksibel animasi) -->
+  <div class="border-left"></div>
+  <div class="border-right"></div>
+</section>
+
+<!-- Hubungkan CSS -->
+<link rel="stylesheet" href="quotes.css">
+
+  <!-- MEMPELAI -->
+<section class="mempelai-section">
+  <h2 class="section-title fade-in-up font-italic">Mempelai</h2>
+
+  <div class="mempelai-wrapper">
+    <!-- Mempelai Pria -->
+    <div class="mempelai-card fade-in-up">
+      <img class="mempelai-photo" src="/mempelai_pria.jpeg" alt="Mempelai Pria">
+      <p class="mempelai-nama font-italic fade-in-up">Julian Pradama</p>
+      <p class="mempelai-orangtua fade-in-up">Anak Pertama dari Bapak Sulaiman <br> & Ibu Sri Wati</p>
+
+      <!-- Instagram Link -->
+      <a href="https://instagram.com/xyshe0_" target="_blank" class="btn-instagram fade-in-up">
+        <i class="fab fa-instagram fade-in-up"></i>
+        <span>@xyshe0_</span>
+      </a>
+    </div>
+
+    <!-- Mempelai Wanita -->
+    <div class="mempelai-card fade-in-up">
+      <img class="mempelai-photo" src="/mempelai_wanita.jpeg" alt="Mempelai Wanita">
+      <p class="mempelai-nama font-italic fade-in-up">Putri Rikahayu</p>
+      <p class="mempelai-orangtua fade-in-up">Anak Terakhir dari Bapak Jainudin <br> & Ibu Rohaniah</p>
+
+      <!-- Instagram Link -->
+      <a href="https://instagram.com/a_lykkk" target="_blank" class="btn-instagram fade-in-up">
+        <i class="fab fa-instagram fade-in-up"></i>
+        <span>@a_lykkk</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Bingkai kiri & kanan -->
+  <div class="border-left"></div>
+  <div class="border-right"></div>
+</section>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Hubungkan CSS -->
+<link rel="stylesheet" href="mempelai.css">
+
+<!-- AKAD & RESEPSI -->
+<section class="akad-section fade-in-up">
+  <!-- Bingkai Atas -->
+  <div class="frame-top"></div>
+
+  <!-- Bingkai Bawah -->
+  <div class="frame-bottom"></div>
+
+  <!-- Bingkai Kiri -->
+  <div class="frame-left"></div>
+
+  <!-- Bingkai Kanan -->
+  <div class="frame-right"></div>
+
+  <!-- Bingkai Dekoratif Konten -->
+  <div class="frame-inner"></div>
+
+  <h2 class="akad-title font-italic fade-in-up">Julian & Putri</h2>
+  <div class="akad-date fade-in-up">10.10.25</div>
+
+  <!-- Akad -->
+  <div class="akad-card fade-in-up">
+    <h3 class="akad-subtitle font-italic">Akad Nikah</h3>
+    <p class="akad-text">Minggu, 10 Oktober 2025</p>
+    <p class="akad-time">Pukul 08:30 WIB</p>
+  </div>
+
+  <!-- Resepsi -->
+  <div class="resepsi-card fade-in-up">
+    <h3 class="akad-subtitle font-italic">Resepsi</h3>
+    <div class="resepsi-date">
+      <div class="resepsi-day">Minggu</div>
+      <div class="resepsi-num">10</div>
+      <div class="resepsi-month">Oktober 2025</div>
+    </div>
+    <p class="akad-time fade-in-up">Pukul 11:00 - 14:00 WIB</p>
+    <h4 class="resepsi-place fade-in-up">Istana Muara</h4>
+    <p class="resepsi-address fade-in-up">
+      Jl. Muara Baru No.8, Situsaeur,<br>
+      Kec. Bojongloa Kidul, Kota Bandung
+    </p>
+  </div>
+</section>
+
+<!-- MAPS -->
+<section class="maps-section fade-in-up">
+  <!-- Bingkai Atas -->
+  <div class="bingkai-atas"></div>
+
+  <!-- Bingkai Bawah -->
+  <div class="bingkai-bawah"></div>
+
+  <!-- Bingkai Dekoratif Konten -->
+  <div class="frame-inner"></div>
+
+  <h2 class="maps-nama font-italic fade-in-up">Julian & Putri</h2>
+  <div class="maps-tanggal fade-in-up">10.10.25</div>
+
+  <!-- Judul Lokasi -->
+  <h2 class="maps-title fade-in-up">Istana Muara</h2>
+  <p class="maps-text fade-in-up">Jl. Muara Baru No.8, Situsaeur,</p>
+  <p class="maps-text fade-in-up">Kec. Bojongloa Kidul, Kota Bandung.</p>
+
+  <!-- Google Maps -->
+  <div class="maps-embed fade-in-up">
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18..." 
+      allowfullscreen 
+      loading="lazy">
+    </iframe>
+  </div>
+
+  <!-- Tombol Google Maps -->
+  <a href="https://goo.gl/maps/xxxxx" target="_blank" class="maps-btn">
+     Gunakan Google Maps
+  </a>
+
+  <!-- Catatan -->
+  <p class="maps-note fade-in-up">
+    Demi kenyamanan, mohon gunakan akses utama <br> atau alternatif yang tersedia
+    untuk <br> menghindari penutupan jalan.
+  </p>
+</section>
+
+    <!-- RSVP + COUNTDOWN -->
+<section class="rsvp-section">
+  <!-- Bingkai Kiri -->
+  <div class="bingkai-kiri"></div>
+
+  <!-- Bingkai Kanan -->
+  <div class="bingkai-kanan"></div>
+
+  <!-- Bingkai Dekoratif Konten -->
+  <div class="frame-inner"></div>
+
+  <h2 class="rsvp-nama fade-in-up font-italic">Julian & Putri</h2>
+  <div class="rsvp-tanggal fade-in-up">10.10.25</div>
+<div class="rsvp-wrapper">
+  <!-- Judul -->
+  <h3 class="rsvp-title fade-in-up font-italic">Menuju Hari Spesial Kami</h3>
+
+  <!-- Countdown -->
+  <div id="countDown" class="countdown fade-in-up">
+    <div class="time-box">
+      <div id="day" class="time-num">1547</div>
+      <div class="time-label">Hari</div>
+    </div>
+    <div class="time-box">
+      <div id="hour" class="time-num">09</div>
+      <div class="time-label">Jam</div>
+    </div>
+    <div class="time-box">
+      <div id="minute" class="time-num">44</div>
+      <div class="time-label">Menit</div>
+    </div>
+    <div class="time-box">
+      <div id="second" class="time-num">03</div>
+      <div class="time-label">Detik</div>
+    </div>
+  </div>
+
+  <!-- CATATAN -->
+<p class="rsvp-note fade-in-up">
+  Tekan tombol dibawah ini untuk mengirim ucapan dan konfirmasi kehadiran
+</p>
+
+<!-- Tombol RSVP -->
+<button onclick="toggleForm()" class="rsvp-btn fade-in-up">
+  Konfirmasi & Kirim Ucapan
+</button>
+
+<!-- Form RSVP (awal disembunyikan) -->
+<div id="rsvp-form" class="hidden mt-6 fade-in-up">
+  <form onsubmit="submitRSVP(event)" class="form-box">
+    <div>
+      <label>Nama Tamu</label>
+      <input type="text" id="nama" required>
+    </div>
+    <div>
+      <label>No. Telepon</label>
+      <input type="text" id="telepon" required>
+    </div>
+    <div>
+      <label>Grup</label>
+      <select id="grup">
+        <option value="Keluarga">Keluarga</option>
+        <option value="Teman">Teman</option>
+        <option value="Rekan Kerja">Rekan Kerja</option>
+      </select>
+    </div>
+    <div>
+      <label>Kehadiran</label>
+      <select id="kehadiran">
+        <option value="Hadir">Hadir</option>
+        <option value="Tidak Hadir">Tidak Hadir</option>
+      </select>
+    </div>
+    <div>
+      <label>Komentar / Ucapan</label>
+      <textarea id="komentar" rows="3"></textarea>
+    </div>
+    <button type="submit" class="rsvp-btn mt-4">Kirim</button>
+  </form>
+</div>
+
+<!-- Daftar Ucapan -->
+<div id="rsvp-list" class="mt-8"></div>
+
+<!-- Hubungkan ke CSS dan JS -->
+<script src="rsvp.js"></script>
+</section>
+
+  <section class="galeri-section px-6 py-20 min-h-screen flex flex-col justify-center items-center text-center bg-purple-50 relative overflow-hidden">
+  <h2 class="font-italic text-4xl mb-8 mt-20 z-30 relative">Galeri Kami</h2>
+
+  <!-- Grid Galeri -->
+  <div class="gallery-grid grid grid-cols-2 gap-4 w-full max-w-4xl z-30 relative">
+    <!-- Baris 1 -->
+    <img src="/foto1.jpeg" alt="Galeri 1" class="gallery-img rounded-lg shadow cursor-pointer fade-in-up">
+    <img src="/foto2.jpeg" alt="Galeri 2" class="gallery-img rounded-lg shadow cursor-pointer fade-in-up">
+
+    <!-- Baris 2 (foto panjang, span 2 kolom) -->
+    <img src="/foto4.jpeg" alt="Galeri 4" class="gallery-img-wide rounded-lg shadow cursor-pointer col-span-2 fade-in-up">
+
+    <!-- Baris 3 -->
+    <img src="/foto3.jpeg" alt="Galeri 3" class="gallery-img rounded-lg shadow cursor-pointer fade-in-up">
+    <img src="/foto5.jpeg" alt="Galeri 5" class="gallery-img rounded-lg shadow cursor-pointer fade-in-up">
+  </div>
+</section>
+
+<!-- Modal Slideshow -->
+<div id="lightbox" class="lightbox hidden">
+  <span class="close">&times;</span>
+  <img class="lightbox-img" id="lightbox-img" src="" alt="Slide">
+  <a class="prev">&#10094;</a>
+  <a class="next">&#10095;</a>
+</div>
+
+<script src="galeri.js"></script>
+
+    <!-- TANDA KASIH -->
+<section class="tanda-kasih-section relative flex flex-col items-center text-center px-6 py-20">
+
+  <!-- Bingkai Kiri & Kanan -->
+  <div class="border-left"></div>
+  <div class="border-right"></div>
+
+  <!-- Konten -->
+  <h2 class="font-italic text-2xl mb-0 mt-32 z-20 fade-in-up">Julian & Putri</h2>
+  <div class="mb-12 z-20 fade-in-up">10.10.25</div>
+
+  <!-- Judul -->
+  <h3 class="font-italic text-4xl mb-6 z-20 fade-in-up">Tanda Kasih</h3>
+  <p class="mb-10 max-w-lg text-base leading-relaxed z-20 fade-in-up">
+    Terima kasih telah menambah <br> semangat
+    kegembiraan pernikahan <br> kami dengan kehadiran
+    dan hadiah <br> indah Anda.
+  </p>
+
+  <!-- Rekening Tabel -->
+<div class="rekening-box w-full max-w-2xl mb-10 z-20 fade-in-up overflow-x-auto">
+  <table class="w-full border border-gray-300 rounded-lg overflow-hidden text-left">
+    <thead class="bg-gray-100 hidden md:table-header-group">
+      <tr>
+        <th class="p-3 text-center">Bank</th>
+        <th class="p-3 text-center">No. Rekening</th>
+        <th class="p-3 text-center">Atas Nama</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Rekening 1 -->
+      <tr class="border-t flex flex-col md:table-row">
+        <!-- Logo -->
+        <td class="p-3 text-center">
+          <img src="/BRI.jpeg" alt="BRI" class="w-14 h-14 rounded bg-white p-2 mx-auto">
+        </td>
+        <!-- No Rekening + Button -->
+        <td class="p-3 text-center font-bold flex flex-col items-center">
+          <span>12345678</span>
+          <button onclick="copyText('12345678')" class="btn-salin mt-2">Salin</button>
+        </td>
+        <!-- Atas Nama -->
+        <td class="p-3 text-center">Julian Pradama</td>
+      </tr>
+
+      <!-- Rekening 2 -->
+      <tr class="border-t flex flex-col md:table-row">
+        <!-- Logo -->
+        <td class="p-3 text-center">
+          <img src="/BNI.jpeg" alt="BNI" class="w-14 h-14 rounded bg-white p-2 mx-auto">
+        </td>
+        <!-- No Rekening + Button -->
+        <td class="p-3 text-center font-bold flex flex-col items-center">
+          <span>12345678</span>
+          <button onclick="copyText('12345678')" class="btn-salin mt-2">Salin</button>
+        </td>
+        <!-- Atas Nama -->
+        <td class="p-3 text-center">Putri Rikahayu</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+  <!-- Kirim Kado -->
+  <div class="rekening-box w-full max-w-md z-20 fade-in-up">
+    <table class="w-full border border-gray-300 rounded-lg overflow-hidden">
+      <thead class="bg-gray-100">
+        <tr>
+          <th class="p-3 text-center">Kirim Kado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="p-4 text-center leading-relaxed">
+            Perumahan GBA 1 Blok G No. 60<br>
+            Bojongsoang, Kabupaten Bandung<br>
+            40288
+            <div class="mt-4">
+              <button onclick="copyText('Perumahan GBA 1 Blok G No. 60, Bojongsoang, Kabupaten Bandung, 40288')" class="btn-salin">Salin Alamat</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SCRIPT SALIN -->
+<script>
+  function copyText(text) {
+    navigator.clipboard.writeText(text);
+    alert("Tersalin: " + text);
+  }
+</script>
+
+    <!-- PENUTUP -->
+<section class="penutup-section">
+  <!-- Bingkai Atas -->
+  <div class="bingkai-atas"></div>
+
+  <!-- Bingkai Bawah -->  
+  <div class="bingkai-bawah"></div>
+
+  <!-- Overlay Transparan -->
+  <div class="overlay"></div>
+
+  <!-- Konten -->
+  <div class="penutup-content">
+    <!-- Isi Undangan -->
+    <p class="penutup-text font-bold">
+      Merupakan suatu kebahagiaan dan kehormatan bagi kami, <br>
+      apabila Bapak/Ibu/Saudara/i, berkenan hadir dan memberikan do’a restu <br>
+      kepada kedua mempelai.
+    </p>
+    <p class="turut-mengundang font-italic font-bold">
+      Turut Mengundang
+    </p>
+
+    <!-- Nama Mempelai -->
+    <h2 class="nama-mempelai font-italic">Julian & Putri</h2>
+    <div class="tanggal">10.10.25</div>
+  </div>
+</section>
+
+  </div>
+
+  <!-- Musik -->
+  <audio id="bgMusic" loop>
+    <source src="raim-laode-lesung-pipi-video-lirik-official_VhF88dtE.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Tombol Play/Stop Musik -->
+  <button id="musicBtn" 
+    class="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-purple-500 text-white flex items-center justify-center shadow-lg z-50">
+    ▶
+  </button>
+</section>
+
+<script>
+  // Musik toggle
+  const music = document.getElementById("bgMusic");
+  const btn = document.getElementById("musicBtn");
+  let isPlaying = false;
+
+  btn.addEventListener("click", () => {
+    if (isPlaying) {
+      music.pause();
+      btn.textContent = "▶"; // Play icon
+    } else {
+      music.play();
+      btn.textContent = "⏸"; // Pause icon
+    }
+    isPlaying = !isPlaying;
+  });
+
+  // Countdown
+  const countdown = () => {
+    const targetDate = new Date("2025-10-10T09:00:00+07:00").getTime();
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    const day = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hour = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minute = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const second = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("day").innerText = day < 10 ? '0' + day : day;
+    document.getElementById("hour").innerText = hour < 10 ? '0' + hour : hour;
+    document.getElementById("minute").innerText = minute < 10 ? '0' + minute : minute;
+    document.getElementById("second").innerText = second < 10 ? '0' + second : second;
+
+    if (distance < 0) {
+      clearInterval(x);
+      document.getElementById("countDown").innerHTML = "<p class='text-red-500 font-bold'>Acara telah dimulai!</p>";
+    }
+  };
+
+  const x = setInterval(countdown, 1000);
+
+  // Tombol Buka Undangan
+  document.getElementById("btnBuka").addEventListener("click", function (e) {
+    e.preventDefault();
+    document.getElementById("isiUndangan").classList.remove("hidden");
+    document.getElementById("isiUndangan").scrollIntoView({ behavior: 'smooth' });
+    document.getElementById("bgMusic").play();
+    isPlaying = true;
+    btn.textContent = "⏸"; // otomatis jadi pause
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+  const faders = document.querySelectorAll(".fade-in-up");
+
+  const appearOptions = {
+    threshold: 0.2,
+    rootMargin: "0px 0px -50px 0px"
+  };
+
+  const appearOnScroll = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target); // animasi sekali saja
+      }
+    });
+  }, appearOptions);
+
+  faders.forEach(fader => {
+    appearOnScroll.observe(fader);
+  });
+});
+
+</script>
+</body>
+</html>
